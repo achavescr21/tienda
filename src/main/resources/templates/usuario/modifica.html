@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout/plantilla :: head}"></head>
+<body>
+  <nav th:replace="~{layout/plantilla :: navbar}"></nav>
+  <header th:replace="~{layout/plantilla :: banner}"></header>
+  <main class="py-4">
+    <div class="container">
+      <h2 th:text="${usuario.idUsuario} != null ? 'Editar usuario' : 'Nuevo usuario'"></h2>
+      <form th:action="@{/usuario/guardar}" th:object="${usuario}" method="post">
+        <input type="hidden" th:field="*{idUsuario}"/>
+        <div class="row g-3">
+          <div class="col-md-4">
+            <label class="form-label">Username</label>
+            <input class="form-control" th:field="*{username}" required>
+          </div>
+          <div class="col-md-4">
+            <label class="form-label">Password</label>
+            <input type="password" class="form-control" th:field="*{password}" required>
+          </div>
+          <div class="col-md-4">
+            <label class="form-label">Correo</label>
+            <input type="email" class="form-control" th:field="*{correo}" required>
+          </div>
+          <div class="col-md-4">
+            <label class="form-label">Nombre</label>
+            <input class="form-control" th:field="*{nombre}" required>
+          </div>
+          <div class="col-md-4">
+            <label class="form-label">Apellidos</label>
+            <input class="form-control" th:field="*{apellidos}" required>
+          </div>
+          <div class="col-md-4">
+            <label class="form-label">Teléfono</label>
+            <input class="form-control" th:field="*{telefono}">
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Ruta imagen</label>
+            <input class="form-control" th:field="*{rutaImagen}">
+          </div>
+          <div class="col-md-6 d-flex align-items-center">
+            <div class="form-check mt-3">
+              <input class="form-check-input" type="checkbox" th:field="*{activo}">
+              <label class="form-check-label">Activo</label>
+            </div>
+          </div>
+        </div>
+        <div class="mt-4">
+          <button type="submit" class="btn btn-primary">Guardar</button>
+          <a class="btn btn-secondary" th:href="@{/usuario/listado}">Cancelar</a>
+        </div>
+      </form>
+    </div>
+  </main>
+  <footer th:replace="~{layout/plantilla :: footer}"></footer>
+</body>
+</html>

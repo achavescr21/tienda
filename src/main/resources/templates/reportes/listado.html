@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout/plantilla :: head}"></head>
+<body>
+  <nav th:replace="~{layout/plantilla :: navbar}"></nav>
+  <header th:replace="~{layout/plantilla :: banner}"></header>
+  <main class="py-4">
+    <div class="container">
+      <h2>Reportes del sistema</h2>
+      <p class="lead">Seleccione el reporte que desea visualizar o descargar.</p>
+      <div class="row g-3">
+        <div class="col-md-4">
+          <a class="btn btn-outline-primary w-100" th:href="@{/reportes/categorias}">Reporte de Categorías</a>
+        </div>
+        <div class="col-md-4">
+          <a class="btn btn-outline-success w-100" th:href="@{/reportes/productos}">Reporte de Productos</a>
+        </div>
+        <div class="col-md-4">
+          <a class="btn btn-outline-info w-100" th:href="@{/reportes/usuarios}">Reporte de Usuarios</a>
+        </div>
+      </div>
+    </div>
+  </main>
+  <footer th:replace="~{layout/plantilla :: footer}"></footer>
+</body>
+</html>

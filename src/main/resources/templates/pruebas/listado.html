@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout/plantilla :: head}"></head>
+<body>
+  <nav th:replace="~{layout/plantilla :: navbar}"></nav>
+  <header th:replace="~{layout/plantilla :: banner}"></header>
+  <main class="py-4">
+    <div th:replace="~{layout/plantilla :: content}">
+    </div>
+    <div class="container">
+      <ul class="nav nav-tabs tabs mb-3">
+        <li class="nav-item">
+          <a class="nav-link" th:classappend="${idCategoriaActiva==null}? 'active':''" th:href="@{/pruebas/listado}">General</a>
+        </li>
+        <li class="nav-item" th:each="c : ${categorias}">
+          <a class="nav-link"
+             th:classappend="${idCategoriaActiva!=null and c.idCategoria==idCategoriaActiva}? 'active':''"
+             th:text="${c.descripcion}"
+             th:href="@{|/pruebas/listado/${c.idCategoria}|}">Cat</a>
+        </li>
+      </ul>
+      <div class="row g-4">
+        <div class="col-lg-9">
+          <div class="card">
+            <div class="card-header"><strong>Listado de Productos</strong></div>
+            <div class="table-responsive">
+              <table class="table table-striped align-middle mb-0">
+                <thead class="table-dark">
+                <tr>
+                  <th>#</th>
+                  <th>Descripción</th>
+                  <th class="text-end">Precio</th>
+                  <th>Existencias</th>
+                  <th class="text-end">Total Productos</th>
+                  <th>Activo</th>
+                  <th>Categoría</th>
+                  <th class="text-end"></th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="p,st : ${productos}">
+                  <td th:text="${st.index+1}"></td>
+                  <td th:text="${p.descripcion}"></td>
+                  <td class="text-end" th:text="${#numbers.formatCurrency(p.precio)}"></td>
+                  <td th:text="${p.existencias}"></td>
+                  <td class="text-end" th:text="${#numbers.formatCurrency(p.precio*(p.existencias!=null?p.existencias:0))}"></td>
+                  <td th:text="${p.activo? 'Activa':'Inactiva'}"></td>
+                  <td th:text="${p.categoria!=null? p.categoria.descripcion:'-'}"></td>
+                  <td class="text-end">
+                    <a class="btn btn-sm btn-danger" th:href="@{|/producto/eliminar/${p.idProducto}|}">Eliminar</a>
+                    <a class="btn btn-sm btn-success" th:href="@{|/producto/editar/${p.idProducto}|}">Actualizar</a>
+                  </td>
+                </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-3">
+          <div class="card text-white" style="background:#198754">
+            <div class="card-body text-center">
+              <div class="h4 mb-1">Total Productos</div>
+              <div class="display-6 fw-bold" th:text="${totalProductos}">0</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <footer th:replace="~{layout/plantilla :: footer}"></footer>
+</body>
+</html>

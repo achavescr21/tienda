@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<section th:fragment="botonesAgregar">
+  <div class="container my-3 text-end">
+    <a class="btn btn-primary" th:href="@{/usuario/nuevo}">Nuevo usuario</a>
+  </div>
+</section>
+
+<section th:fragment="listadoUsuarios(usuarios)">
+  <div class="container">
+    <div class="table-responsive">
+      <table class="table table-striped align-middle">
+        <thead>
+        <tr>
+          <th>#</th>
+          <th>Username</th>
+          <th>Nombre</th>
+          <th>Apellidos</th>
+          <th>Correo</th>
+          <th>Teléfono</th>
+          <th>Activo</th>
+          <th></th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="u,st : ${usuarios}">
+          <td th:text="${st.index + 1}"></td>
+          <td th:text="${u.username}"></td>
+          <td th:text="${u.nombre}"></td>
+          <td th:text="${u.apellidos}"></td>
+          <td th:text="${u.correo}"></td>
+          <td th:text="${u.telefono}"></td>
+          <td>
+            <span th:text="${u.activo} ? 'Sí' : 'No'"></span>
+          </td>
+          <td class="text-end">
+            <a class="btn btn-sm btn-outline-primary me-1"
+               th:href="@{'/usuario/editar/' + ${u.idUsuario}}">Editar</a>
+            <a class="btn btn-sm btn-outline-danger"
+               th:href="@{'/usuario/eliminar/' + ${u.idUsuario}}"
+               onclick="return confirm('¿Desea eliminar este usuario?');">Eliminar</a>
+          </td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>

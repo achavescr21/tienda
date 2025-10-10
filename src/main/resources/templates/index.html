@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout/plantilla :: head}"></head>
+<body>
+  <nav th:replace="~{layout/plantilla :: navbar}"></nav>
+  <header th:replace="~{layout/plantilla :: banner}"></header>
+  <main class="py-4">
+    <div class="container">
+      <h2>Inicio</h2>
+      <p class="lead">Usa el menú para navegar.</p>
+      <div class="row g-3">
+        <div class="col-md-4">
+          <a class="btn btn-success w-100" th:href="@{/categoria/listado}">Gestionar Categorías</a>
+        </div>
+        <div class="col-md-4">
+          <a class="btn btn-primary w-100" th:href="@{/producto/listado}">Gestionar Productos</a>
+        </div>
+        <div class="col-md-4">
+          <a class="btn btn-secondary w-100" th:href="@{/pruebas/listado}">Vistas</a>
+        </div>
+      </div>
+        <div class="col-md-4">
+          <a class="btn btn-warning w-100" th:href="@{/usuario/listado}">Gestionar Usuarios</a>
+        </div>
+        <div class="col-md-4">
+          <a class="btn btn-info w-100" th:href="@{/reportes}">Ver Reportes</a>
+        </div>
+
+    </div>
+  </main>
+  <footer th:replace="~{layout/plantilla :: footer}"></footer>
+</body>
+</html>

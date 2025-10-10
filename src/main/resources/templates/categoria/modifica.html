@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout/plantilla :: head}"></head>
+<body>
+  <nav th:replace="~{layout/plantilla :: navbar}"></nav>
+  <header th:replace="~{layout/plantilla :: banner}"></header>
+  <main class="py-4">
+    <div class="container">
+      <h2 th:text="${categoria.idCategoria != null ? 'Editar categoría' : 'Nueva categoría'}"></h2>
+      <form th:action="@{/categoria/guardar}" th:object="${categoria}" method="post" class="mt-3">
+        <div class="mb-3">
+          <label class="form-label">Descripción:</label>
+          <input type="text" th:field="*{descripcion}" class="form-control" required>
+        </div>
+        <div class="form-check mb-3">
+          <input type="checkbox" th:field="*{activo}" class="form-check-input" id="activo">
+          <label class="form-check-label" for="activo">Activo</label>
+        </div>
+        <button type="submit" class="btn btn-success">Guardar</button>
+        <a th:href="@{/categoria/listado}" class="btn btn-secondary">Cancelar</a>
+      </form>
+    </div>
+  </main>
+  <footer th:replace="~{layout/plantilla :: footer}"></footer>
+</body>
+</html>

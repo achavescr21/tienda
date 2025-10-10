@@ -1,0 +1,149 @@
+<!-- Created with Jaspersoft Studio version 7.0.3.final using JasperReports Library version 7.0.3-41034ca841d452f3305ba55b9042260aaa1ab5dd  -->
+<jasperReport name="Ventas" language="java" pageWidth="595" pageHeight="842" columnWidth="535" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="a4385963-6b9a-4317-8f7d-92eff9106ab5">
+	<property name="com.jaspersoft.studio.data.sql.tables" value="dGVjaHNob3AudXN1YXJpbyBBUyAsNTY1LDE5MCxiOTk2ZTQ0ZC0zZWY4LTRkODUtOGEzNi02NDJk&#xa;NmJmZDllYTg7dGVjaHNob3AudmVudGEgQVMgLDI0NiwxMTUsNzk5NWVjNDUtYmY5Ny00MjVlLTlh&#xa;YzItMzQzMzBiMDA0ODliO3RlY2hzaG9wLnByb2R1Y3RvIEFTICw3NSw0OCxlNDY4OWU5OS03YzZh&#xa;LTQ0MmUtYWU2NC0zZDAwYWY2MDQ2MDI7dGVjaHNob3AuZmFjdHVyYSBBUyAsNDAyLDE2OSxhYWRh&#xa;NDdlYi1hMDZlLTRiNzAtODMyNi0xMzA2NGM4NGVlYmY7"/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="techshop"/>
+	<query language="SQL"><![CDATA[SELECT 
+	techshop.factura.fecha,
+	techshop.usuario.nombre,
+	techshop.usuario.apellidos,
+    techshop.producto.descripcion,
+	techshop.venta.precio,
+	techshop.venta.cantidad,
+	techshop.venta.precio * techshop.venta.cantidad as total
+FROM techshop.venta
+	INNER JOIN techshop.producto ON 
+	 techshop.venta.id_producto = techshop.producto.id_producto 
+	INNER JOIN techshop.factura ON 
+	 techshop.venta.id_factura = techshop.factura.id_factura 
+	INNER JOIN techshop.usuario ON 
+	 techshop.factura.id_usuario = techshop.usuario.id_usuario
+order by  	techshop.factura.fecha asc,
+	techshop.usuario.nombre asc,
+	techshop.usuario.apellidos asc]]></query>
+	<field name="fecha" class="java.sql.Date">
+		<property name="com.jaspersoft.studio.field.name" value="fecha"/>
+		<property name="com.jaspersoft.studio.field.label" value="fecha"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="factura"/>
+	</field>
+	<field name="nombre" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="nombre"/>
+		<property name="com.jaspersoft.studio.field.label" value="nombre"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="usuario"/>
+	</field>
+	<field name="apellidos" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="apellidos"/>
+		<property name="com.jaspersoft.studio.field.label" value="apellidos"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="usuario"/>
+	</field>
+	<field name="descripcion" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="descripcion"/>
+		<property name="com.jaspersoft.studio.field.label" value="descripcion"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="producto"/>
+	</field>
+	<field name="precio" class="java.math.BigDecimal">
+		<property name="com.jaspersoft.studio.field.name" value="precio"/>
+		<property name="com.jaspersoft.studio.field.label" value="precio"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="venta"/>
+	</field>
+	<field name="cantidad" class="java.lang.Integer">
+		<property name="com.jaspersoft.studio.field.name" value="cantidad"/>
+		<property name="com.jaspersoft.studio.field.label" value="cantidad"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="venta"/>
+	</field>
+	<field name="total" class="java.math.BigDecimal">
+		<property name="com.jaspersoft.studio.field.name" value="total"/>
+		<property name="com.jaspersoft.studio.field.label" value="total"/>
+	</field>
+	<background/>
+	<title height="72">
+		<element kind="frame" uuid="42fe3ded-08a7-4f66-85bc-a01388a13f75" mode="Opaque" x="-20" y="-20" width="595" height="92" backcolor="#006699">
+			<element kind="staticText" uuid="a7ca73de-11c4-461a-9be9-ce8ca5875e9b" x="20" y="20" width="300" height="43" forecolor="#FFFFFF" fontSize="34.0" bold="true">
+				<text><![CDATA[Reporte de Ventas]]></text>
+			</element>
+			<element kind="staticText" uuid="cb03df8e-8e86-4383-8944-6ba067be176e" x="395" y="43" width="180" height="20" forecolor="#FFFFFF" fontSize="14.0" bold="false" hTextAlign="Right">
+				<text><![CDATA[Generales]]></text>
+			</element>
+		</element>
+	</title>
+	<pageHeader height="13"/>
+	<columnHeader height="21">
+		<element kind="line" uuid="57b289b1-56d8-4aca-840c-c94d6f4865f4" x="-20" y="20" width="595" height="1" forecolor="#666666"/>
+		<element kind="staticText" uuid="cb90669b-d158-4002-b023-ded974057bc6" mode="Opaque" x="0" y="0" width="79" height="20" forecolor="#006699" backcolor="#E6E6E6" fontSize="14.0" bold="true" hTextAlign="Center">
+			<text><![CDATA[fecha]]></text>
+			<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="0c5972cc-e26c-49bf-8685-13ad0fb29a92"/>
+		</element>
+		<element kind="staticText" uuid="3cfd094c-19a7-44b3-9674-ff9b1b261d93" mode="Opaque" x="79" y="0" width="79" height="20" forecolor="#006699" backcolor="#E6E6E6" fontSize="14.0" bold="true" hTextAlign="Center">
+			<text><![CDATA[nombre]]></text>
+			<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="d975fd49-ebe9-4f18-b122-55b343dccb9e"/>
+		</element>
+		<element kind="staticText" uuid="656036ca-691b-47d8-b6f3-5a4633d96b28" mode="Opaque" x="158" y="0" width="79" height="20" forecolor="#006699" backcolor="#E6E6E6" fontSize="14.0" bold="true" hTextAlign="Center">
+			<text><![CDATA[apellidos]]></text>
+			<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="e114a0fb-892f-4b38-aa33-00951dc9fd56"/>
+		</element>
+		<element kind="staticText" uuid="3c79b636-7ffe-4588-b6f4-adfad107e936" mode="Opaque" x="237" y="0" width="79" height="20" forecolor="#006699" backcolor="#E6E6E6" fontSize="14.0" bold="true" hTextAlign="Center">
+			<text><![CDATA[descripcion]]></text>
+			<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="021477eb-46c9-4d9e-9eab-e185c2d3c4db"/>
+		</element>
+		<element kind="staticText" uuid="5a04ab03-673d-4dc9-bd73-35c09fc0bbd1" mode="Opaque" x="316" y="0" width="78" height="20" forecolor="#006699" backcolor="#E6E6E6" fontSize="14.0" bold="true" hTextAlign="Center">
+			<text><![CDATA[precio]]></text>
+			<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="cf81caec-aa05-4770-b00b-5ba19735f321"/>
+		</element>
+		<element kind="staticText" uuid="f4c0f206-fb13-45bb-a890-7e3b130dc306" mode="Opaque" x="395" y="0" width="85" height="20" forecolor="#006699" backcolor="#E6E6E6" fontSize="14.0" bold="true" hTextAlign="Center">
+			<text><![CDATA[cantidad]]></text>
+			<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="e4f2954b-ae76-45b3-8177-4bf735e23237"/>
+		</element>
+		<element kind="staticText" uuid="53b544c7-60c3-40fe-8f56-cb6359e78fd2" mode="Opaque" x="480" y="0" width="75" height="20" forecolor="#006699" backcolor="#E6E6E6" fontSize="14.0" bold="true" hTextAlign="Center">
+			<text><![CDATA[total]]></text>
+			<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="4afc3d81-8c00-4f3a-b74b-c97e5d0bc2a9"/>
+		</element>
+	</columnHeader>
+	<detail>
+		<band height="20">
+			<element kind="line" uuid="e75f4f8b-eaaa-4260-ad2f-4f034652b9dc" positionType="FixRelativeToBottom" x="0" y="19" width="555" height="1"/>
+			<element kind="textField" uuid="1e98e6e7-2ca7-4c04-b0ee-53985d421192" x="0" y="0" width="79" height="20" fontSize="11.0" textAdjust="StretchHeight" hTextAlign="Center">
+				<expression><![CDATA[$F{fecha}]]></expression>
+				<patternExpression><![CDATA["DD-MM-YYYY"]]></patternExpression>
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="0c5972cc-e26c-49bf-8685-13ad0fb29a92"/>
+			</element>
+			<element kind="textField" uuid="0bf91c4c-3dce-460c-a08e-04d4ae5b1048" x="79" y="0" width="79" height="20" fontSize="11.0" textAdjust="StretchHeight" hTextAlign="Center">
+				<expression><![CDATA[$F{nombre}]]></expression>
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="d975fd49-ebe9-4f18-b122-55b343dccb9e"/>
+			</element>
+			<element kind="textField" uuid="d073df66-0dee-4fee-a9dc-86fe048f07f0" x="158" y="0" width="79" height="20" fontSize="11.0" textAdjust="StretchHeight">
+				<expression><![CDATA[$F{apellidos}]]></expression>
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="e114a0fb-892f-4b38-aa33-00951dc9fd56"/>
+			</element>
+			<element kind="textField" uuid="401d1159-7c9f-4207-b315-27bb983c359c" x="237" y="0" width="79" height="20" fontSize="11.0" textAdjust="StretchHeight">
+				<expression><![CDATA[$F{descripcion}]]></expression>
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="021477eb-46c9-4d9e-9eab-e185c2d3c4db"/>
+			</element>
+			<element kind="textField" uuid="7effaa1c-224b-42e1-b750-68d89d28aafe" x="316" y="0" width="79" height="20" fontSize="11.0" textAdjust="StretchHeight" hTextAlign="Center">
+				<expression><![CDATA[$F{precio}]]></expression>
+				<patternExpression><![CDATA["###,###,##0.00"]]></patternExpression>
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="cf81caec-aa05-4770-b00b-5ba19735f321"/>
+			</element>
+			<element kind="textField" uuid="fb53ff80-eaaf-4a81-a928-fa90fc5d0042" x="395" y="0" width="85" height="20" fontSize="11.0" textAdjust="StretchHeight" hTextAlign="Center">
+				<expression><![CDATA[$F{cantidad}]]></expression>
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="e4f2954b-ae76-45b3-8177-4bf735e23237"/>
+			</element>
+			<element kind="textField" uuid="973d613e-0399-4dda-ae92-7df677b92be8" x="480" y="0" width="75" height="20" fontSize="11.0" textAdjust="StretchHeight" hTextAlign="Center">
+				<expression><![CDATA[$F{total}]]></expression>
+				<patternExpression><![CDATA["###,###,##0.00"]]></patternExpression>
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="4afc3d81-8c00-4f3a-b74b-c97e5d0bc2a9"/>
+			</element>
+		</band>
+	</detail>
+	<columnFooter/>
+	<pageFooter height="17">
+		<element kind="textField" uuid="689b6206-75da-4ab8-ae30-aac824364c3a" mode="Opaque" x="0" y="-2" width="515" height="18" backcolor="#E6E6E6" hTextAlign="Right">
+			<expression><![CDATA["Page "+$V{PAGE_NUMBER}+" of"]]></expression>
+		</element>
+		<element kind="textField" uuid="94263809-2a88-4e65-a4b3-8844c5322bf6" mode="Opaque" x="515" y="-2" width="40" height="18" backcolor="#E6E6E6" evaluationTime="Report">
+			<expression><![CDATA[" " + $V{PAGE_NUMBER}]]></expression>
+		</element>
+		<element kind="textField" uuid="b5de912e-5ec6-4926-a8b5-77ff6a6b32ed" x="0" y="4" width="100" height="13" pattern="EEEEE dd MMMMM yyyy">
+			<expression><![CDATA[new java.util.Date()]]></expression>
+		</element>
+	</pageFooter>
+	<summary/>
+</jasperReport>
